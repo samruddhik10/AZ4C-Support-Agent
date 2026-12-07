@@ -123,5 +123,68 @@ clever code you can't explain.
 
 ## Your notes
 
-_Replace this with: how to run your agent (and which model, if any), what was hard, what you would improve, and how
-you used AI tools._
+### Project overview
+
+This project implements an AI-powered customer support agent for Basket Lane. It handles customer order tracking, refund requests and human support escalation using Python.
+
+### Key features
+
+- Tracks customer orders and provides delivery information.
+- Checks refund eligibility using store policies.
+- Verifies customer ownership before accessing order information.
+- Requires human approval before processing refunds.
+- Handles rejected approvals without issuing refunds.
+- Escalates angry, suspicious and unclear requests to human support.
+- Includes protection against common prompt-injection attempts.
+
+### Technology stack
+
+- Python 3
+- Regular Expressions
+- JSON
+- Pytest
+- Git and GitHub
+
+### How to run the project
+
+1. Clone the repository.
+2. Create and activate a virtual environment.
+3. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Generate customer data using your registered email:
+
+```bash
+python data/generate.py --me YOUR_EMAIL
+```
+
+5. Run the tests:
+
+```bash
+pytest -v
+```
+
+### Implementation approach
+
+I chose a rule-based Python agent instead of an LLM-based agent because refund processing requires predictable policy enforcement and human approval. The agent validates order ownership, delivery status, refund period and amount before requesting approval.
+
+No external LLM or API key is required by the current implementation.
+
+### Testing
+
+The project includes 26 custom customer conversations and 5 starter tests.
+
+**Latest test result: 31 passed.**
+
+### Challenges and future improvements
+
+One challenge was handling multi-turn conversations where customers refer to an order using phrases such as "track it". I improved the intent detection to recognize these follow-up requests.
+
+Future improvements include better Hinglish understanding, broader prompt-injection testing, more robust natural-language intent detection and additional validation of tool arguments.
+
+### AI usage note
+
+I used ChatGPT as a development assistant to understand the assignment, discuss agent architecture, troubleshoot errors, improve the Python implementation, design test conversations and prepare documentation. I reviewed and tested the implementation locally using Pytest and worked through the code to understand its behavior.
